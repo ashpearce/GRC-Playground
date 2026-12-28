@@ -34,7 +34,7 @@ You just joined a team building an application for the government. To launch the
 ## Materials Provided
 
 - README of the NIST SP 800-53 control AC-3: Access Enforcement
-- A spreadsheet example template for control mapping
+- A spreadsheet example template for control mapping ([Control_Mapping_Template.csv](./Control_Mapping_Template.csv))
 - A pretend secure release (SecRel) pipeline diagram with tool names (Trivy, Vault, GitLab, etc.)
 
 ---
@@ -153,7 +153,8 @@ You now know:
 ## Downloads
 
 - [View the SecRel Pipeline Diagram](./SecRel_Pipeline_Diagram.png)
+- [Download the control mapping template](./Control_Mapping_Template.csv) (opens in Excel or Google Sheets)
 
 ---
 
-Created by [Ashley Pearce](https://www.linkedin.com/in/ashley-thornhill)
+Created by [Ashley Pearce](https://www.linkedin.com/in/ashley-pearce)

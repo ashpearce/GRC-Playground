@@ -356,7 +356,7 @@ This wasn’t just a checkbox exercise. This was hands-on, real-world prep for t
 
 If you got stuck, learned something new, or had a tiny panic attack followed by a victory fist pump, I want to hear about it.
 
-- Connect with me on [LinkedIn](https://www.linkedin.com/in/ashley-thornhill) and show off your lab
+- Connect with me on [LinkedIn](https://www.linkedin.com/in/ashley-pearce) and show off your lab
 - Found a bug or have a suggestion? Drop it as an issue in the [GRC Playground repo](https://github.com/ashpearce/GRC-Playground)
 - Want to make the next lab even better? Fork it, remix it, and tag me when it’s cooler than mine
 
