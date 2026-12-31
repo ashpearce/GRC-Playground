@@ -134,7 +134,7 @@ Still in your terminal:
 ```bash
 mkdir -p ~/.local/bin
 curl -sSLf -o /tmp/conftest.tgz \
-  "https://github.com/open-policy-agent/conftest/releases/download/v0.62.0/conftest_0.62.0_Linux_x86_64.tar.gz"
+  "https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Linux_x86_64.tar.gz"
 tar -xzf /tmp/conftest.tgz -C /tmp
 mv /tmp/conftest ~/.local/bin/
 chmod +x ~/.local/bin/conftest
@@ -239,7 +239,7 @@ deny contains msg if {
 **Let’s break this down:**
 
 - `package main` — This names your policy. Think of it like a folder or namespace.
-- `deny[msg]` — This defines a rule that, if matched, denies the configuration and returns a message.
+- `deny contains msg if` — This defines a rule that, if matched, denies the configuration and returns a message.
 - `statement := input.resource.aws_iam_policy[_].policy.Statement[_]` —
 This pulls out each statement from the IAM policy block.`_` is a wildcard index — basically, "give me all the things in this list."
 - `statement.Action == "*"` — This checks if the statement uses an  action.
@@ -305,8 +305,8 @@ jobs:
       - uses: actions/checkout@v3
       - name: Install Conftest
         run: |
-          wget <https://github.com/open-policy-agent/conftest/releases/download/v0.45.0/conftest_0.45.0_Linux_x86_64.tar.gz>
-          tar -xzf conftest_0.45.0_Linux_x86_64.tar.gz
+          wget https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Linux_x86_64.tar.gz
+          tar -xzf conftest_0.71.1_Linux_x86_64.tar.gz
           sudo mv conftest /usr/local/bin
       - name: Run Conftest
         run: conftest test bad-policy.json
