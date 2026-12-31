@@ -1,18 +1,18 @@
 package main
 
-open_sg = decoded {
+open_sg := decoded if {
   input.resource_changes[_].change.after.triggers["open_sg"] != ""
   json.unmarshal(input.resource_changes[_].change.after.triggers["open_sg"], decoded)
 }
 
-deny[msg] {
+deny contains msg if {
   ing := open_sg.ingress[_]
   ing.cidr_blocks[_] == "0.0.0.0/0"
   ing.from_port == 22
   msg := "Open SSH access (port 22) to the internet is not allowed."
 }
 
-deny[msg] {
+deny contains msg if {
   ing := open_sg.ingress[_]
   ing.cidr_blocks[_] == "0.0.0.0/0"
   ing.from_port == 3389

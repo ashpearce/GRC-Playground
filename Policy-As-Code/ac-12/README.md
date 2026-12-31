@@ -150,7 +150,7 @@ Still in your terminal:
 ```bash
 mkdir -p ~/.local/bin
 curl -sSLf -o /tmp/conftest.tgz \
-  "https://github.com/open-policy-agent/conftest/releases/download/v0.62.0/conftest_0.62.0_Linux_x86_64.tar.gz"
+  "https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Linux_x86_64.tar.gz"
 tar -xzf /tmp/conftest.tgz -C /tmp
 mv /tmp/conftest ~/.local/bin/
 chmod +x ~/.local/bin/conftest
@@ -342,7 +342,7 @@ jobs:
 
       - name: Install Conftest
         run: |
-          CONFT_VER="0.62.0"
+          CONFT_VER="0.71.1"
           curl -L -o conftest.tar.gz "https://github.com/open-policy-agent/conftest/releases/download/v${CONFT_VER}/conftest_${CONFT_VER}_Linux_x86_64.tar.gz"
           tar -xzf conftest.tar.gz
           sudo mv conftest /usr/local/bin/

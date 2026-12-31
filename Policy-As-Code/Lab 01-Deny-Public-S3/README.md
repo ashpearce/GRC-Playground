@@ -45,7 +45,7 @@ This lab is perfect for beginners. No coding experience or tool setup required.
 ```
 package s3policy
 
-deny[message] {
+deny contains message if {
   input.resource_type == "aws_s3_bucket"
   input.acl == "public-read"
   message := "S3 buckets cannot be publicly readable (acl: public-read)"

@@ -110,7 +110,7 @@ terraform --version
 Still in your terminal:
 
 ```bash
-curl -L https://github.com/open-policy-agent/conftest/releases/download/v0.45.0/conftest_0.45.0_Linux_x86_64.tar.gz -o conftest.tar.gz
+curl -L https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Linux_x86_64.tar.gz -o conftest.tar.gz
 tar -xzf conftest.tar.gz
 sudo mv conftest /usr/local/bin/
 conftest --version
@@ -162,7 +162,7 @@ Create a `policy` folder, then create a file named `require_mfa.rego` and paste 
 ```rego
 package main
 
-deny[message] {
+deny contains message if {
   some i
   user := input.users[i]
   user.role == "Administrator"
@@ -173,7 +173,7 @@ deny[message] {
 
 #### Line-by-line Breakdown:
 - `package iam.security`: Defines a namespace to organize the policy
-- `deny[message] { ... }`: A rule that triggers if the condition inside is met
+- `deny contains message if { ... }`: A rule that triggers if the condition inside is met
 - `input.users[_] == user`: Iterates over all users in the input
 - `user.role == "Administrator"`: Checks if the user is privileged
 - `not user.mfa_enabled`: Ensures MFA is enabled; this fails if it's false or missing
